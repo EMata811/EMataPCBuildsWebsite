@@ -1,13 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=IBM+Plex+Mono:wght@500&display=swap");
+
 /* Site colors */
 :root {
-  --ink: #172433;
-  --muted: #526176;
-  --blue: #205ead;
-  --hover-blue: #edf5ff;
-  --navy: #15283f;
-  --background: #f4f6f9;
-  --border: #d9e2ec;
-  --surface: #fff;
+  color-scheme: dark;
+  --ink: #e2e8ef;
+  --muted: #aebccc;
+  --accent: #9cc6ed;
+  --accent-ink: #162638;
+  --nav-highlight: #28394d;
+  --form-highlight: #e7c66f;
+  --field-hover: #2d2a22;
+  --header: #141e2a;
+  --background: #101720;
+  --border: #3d4c5e;
+  --field-border: #73859a;
+  --surface: #1a2431;
 }
 
 /* Padding and borders width */
@@ -28,67 +35,74 @@ body {
 
 /* Top hero menu */
 .header {
-  display: flex;
-  flex-wrap: wrap;
+  --logo-size: clamp(2rem, 7vw, 4rem);
+  display: grid;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr) var(--logo-size);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1rem max(1rem, calc((100% - 56rem) / 2));
-  background: var(--navy);
-  color: var(--surface);
-  font-weight: 650;
+  gap: 0.65rem clamp(0.25rem, 2vw, 1rem);
+  padding: 1.25rem max(0.75rem, calc((100% - 56rem) / 2)) 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--header);
+  text-align: center;
+}
+.header-logo {
+  grid-area: 1 / 1 / 3 / 2;
+}
+.header-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.header-brand {
+  grid-column: 2;
+}
+.header-title {
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.2;
+}
+.header-subtitle {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 /* Menu links */
+.header nav {
+  grid-column: 2;
+}
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  justify-content: center;
+  gap: 0.15rem clamp(0.15rem, 1.25vw, 0.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
+  font-weight: 600;
 }
 
-/* Menu link padding */
+/* Menu link highlight */
 nav a {
-  position: relative;
   display: inline-block;
-  padding: 0.4rem 0;
+  padding: 0.4rem clamp(0.25rem, 1.5vw, 0.75rem);
   color: inherit;
   text-decoration: none;
 }
-
-/* Menu underline */
-nav a::after {
-  position: absolute;
-  top: auto;
-  right: 0;
-  bottom: 0.25rem;
-  left: 0;
-  height: 2px;
-  background: currentColor;
-  content: "";
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 160ms ease-out;
-}
-
-/* Underline animation */
-nav a:hover {
+nav a:hover,
+nav a:focus-visible {
+  background-color: var(--nav-highlight);
+  color: var(--accent);
   text-decoration: none;
 }
-nav a:hover::after,
-nav a:focus-visible::after {
-  transform: scaleX(1);
-}
 a {
-  color: var(--blue);
+  color: var(--accent);
   text-underline-offset: 0.18em;
 }
 a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
 }
+
 /* Field outline */
 :focus-visible {
   outline: 2px solid currentColor;
@@ -133,11 +147,19 @@ main:has(> .content > form, > .content > .content-resources) > .starter {
 .content {
   padding: var(--content-padding);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
   background: var(--surface);
 }
 
 /* Heading size and spacing */
+.header-title, h1, h2, h3, th {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+.header-title, h1, h2, h3 {
+  font-family: "Barlow Semi Condensed", system-ui, sans-serif;
+  font-weight: 700;
+}
 h1, h2, h3 {
   margin: 0 0 0.65rem;
   line-height: 1.2;
@@ -181,8 +203,13 @@ th, td {
   vertical-align: top;
 }
 th {
-  background: var(--navy);
-  color: var(--surface);
+  background: var(--header);
+  color: var(--ink);
+}
+
+td {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
 }
 
 /* Column widths */
@@ -198,26 +225,21 @@ tbody tr:nth-child(even) {
   background: var(--background);
 }
 
-/* Resource card fit */
-.content-resources {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1rem;
+/* Alphabetical resource list */
+.content .content-resources {
+  padding-left: 1.35rem;
 }
-
-/* Resource card style */
-.resource {
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
-  background: var(--surface);
-  transition: background-color 160ms ease-out, transform 160ms ease-out;
+.content-resources li::marker {
+  color: var(--accent);
 }
-
-/* Resource card animation */
-.resource:hover {
-  background-color: var(--hover-blue);
-  transform: scale(1.02);
+.content .content-resources li + li {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.content-resources h2 {
+  margin-bottom: 0.3rem;
+  font-size: 1.1rem;
 }
 
 /* Form background */
@@ -236,14 +258,15 @@ label {
   font-weight: 600;
 }
 input, textarea, button {
+  appearance: none;
+  border-radius: 0;
   font: inherit;
 }
 input, textarea {
   display: block;
   width: 100%;
   padding: 0.6rem 0.75rem;
-  border: 1px solid #8898aa;
-  border-radius: 0.35rem;
+  border: 1px solid var(--field-border);
   background: var(--surface);
   color: var(--ink);
   transition: background-color 160ms ease-out;
@@ -254,7 +277,12 @@ input:hover,
 textarea:hover,
 input:focus-visible,
 textarea:focus-visible {
-  background-color: var(--hover-blue);
+  border-color: var(--form-highlight);
+  background-color: var(--field-hover);
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--form-highlight);
 }
 textarea {
   resize: vertical;
@@ -264,30 +292,23 @@ textarea {
 button {
   padding: 0.6rem 1rem;
   border: 0;
-  border-radius: 0.35rem;
-  background: var(--blue);
-  color: var(--surface);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 160ms ease-out, transform 160ms ease-out;
 }
-
-/* Send message hover animation */
-button:hover {
-  background: var(--navy);
-  transform: translateY(-2px);
+button:hover,
+button:focus-visible {
+  background-color: var(--form-highlight);
 }
 button:focus-visible {
-  outline-color: var(--blue);
+  outline-color: var(--form-highlight);
 }
 
 /* Reduced motion settings */
 @media (prefers-reduced-motion: reduce) {
-  nav a::after, .resource, input, textarea, button {
+  input, textarea {
     transition: none;
-  }
-  .resource:hover, button:hover {
-    transform: none;
   }
 }
 
